@@ -4,6 +4,7 @@ const translations = {
     title: "من فكرة سريعة إلى <span class=\"accent\">برومبت مرتب</span>",
     intro: "اكتب طلبك وأضف التفاصيل المهمة. PromptFix يرتبها في صيغة واضحة تقدر تنسخها وتستخدمها.",
     step: "الخطوة ١", detailsTitle: "اشرح المطلوب", sample: "جرّب مثالًا",
+    quickStart: "أو ابدأ بقالب جاهز", presetProgramming: "برمجة", presetGame: "فكرة لعبة", presetLearning: "تعلّم",
     taskLabel: "وش تبغى من الذكاء الاصطناعي؟ <span class=\"required\">*</span>",
     taskPlaceholder: "مثلًا: اقترح فكرة لعبة ألغاز بسيطة أقدر أبرمجها بنفسي",
     taskHint: "اكتبها بطريقتك، حتى لو كانت مختصرة.",
@@ -18,7 +19,12 @@ const translations = {
     footer: "PromptFix · مشروع مفتوح المصدر قابل للتطوير",
     formatNames: { clear: "التنسيق الأنسب للمهمة", steps: "خطوات مرقمة وواضحة", bullets: "نقاط مختصرة", table: "جدول منظم", code: "كود مع شرح موجز" },
     prompt: { role: "أنت مساعد دقيق. نفّذ المطلوب اعتمادًا على المعلومات التالية، ونظّم الإجابة بالشكل المحدد.", task: "المهمة", context: "السياق", constraints: "الشروط", audience: "الجمهور", format: "شكل الإجابة", ending: "إذا كانت هناك معلومة أساسية ناقصة، اسألني سؤالًا واحدًا واضحًا قبل أن تبدأ. لا تخترع معلومات؛ وضّح ما لا تعرفه." },
-    needTask: "اكتب المهمة أولًا عشان أرتبها لك.", generated: "صار برومبتك جاهزًا للنسخ.", copied: "تم نسخ البرومبت.", copyFail: "حدّد النص وانسخه يدويًا من هنا.", resetDone: "تم مسح الحقول.", sampleLoaded: "تم تحميل المثال.", qualityFull: "أضفت المهمة والتفاصيل الأساسية.", qualitySome: "أضف سياقًا أو شروطًا إذا كانت مهمة لطلبك.",
+    needTask: "اكتب المهمة أولًا عشان أرتبها لك.", generated: "صار برومبتك جاهزًا للنسخ.", copied: "تم نسخ البرومبت.", copyFail: "حدّد النص وانسخه يدويًا من هنا.", resetDone: "تم مسح الحقول.", sampleLoaded: "تم تحميل المثال.", presetLoaded: "تم تحميل القالب؛ عدّل النص ليناسب فكرتك.", qualityFull: "أضفت المهمة والتفاصيل الأساسية.", qualitySome: "أضف سياقًا أو شروطًا إذا كانت مهمة لطلبك.",
+    presets: {
+      programming: { task: "ساعدني على بناء ميزة برمجية خطوة بخطوة.", context: "أستخدم [لغة البرمجة أو الأداة]، ومستواي [مبتدئ/متوسط/متقدم].", constraints: "اشرح كل خطوة، واذكر الملفات التي يجب تعديلها. لا تفترض معلومات غير مذكورة.", audience: "مطور مبتدئ", format: "steps" },
+      game: { task: "اقترح وصمّم فكرة لعبة صغيرة أقدر أبرمج نموذجًا أوليًا لها.", context: "أحب ألعاب [النوع المفضل] وأستخدم [محرك الألعاب أو لغة البرمجة].", constraints: "خلّ النطاق مناسبًا لمشروع فردي، ووضّح آلية اللعب الأساسية.", audience: "مطور ألعاب مبتدئ", format: "steps" },
+      learning: { task: "علّمني مفهومًا تقنيًا عبر مثال عملي صغير مرتبط بالألعاب.", context: "المفهوم: [اكتب المفهوم هنا]. مستواي: [مبتدئ/متوسط].", constraints: "قسّم الشرح إلى خطوات، ثم أعطني تمرينًا صغيرًا بدون حل مباشر.", audience: "متعلم مبتدئ", format: "steps" }
+    },
     sampleTask: "ساعدني أتعلم أساسيات JavaScript عن طريق مشروع صغير مرتبط بالألعاب.", sampleContext: "أنا مبتدئ وأقدر أخصص 30 دقيقة يوميًا. أستخدم المتصفح وVS Code.", sampleConstraints: "ابدأ بأشياء بسيطة، واشرح المصطلحات قبل استخدامها. لا تعطيني المشروع كاملًا دفعة واحدة.", sampleAudience: "مبتدئ تمامًا في البرمجة", count: "من"
   },
   en: {
@@ -26,6 +32,7 @@ const translations = {
     title: "Turn a quick idea into a <span class=\"accent\">clear prompt</span>",
     intro: "Write your request and add the details that matter. PromptFix organizes them into a clear prompt you can copy and use.",
     step: "STEP 1", detailsTitle: "Describe the task", sample: "Try an example",
+    quickStart: "Or start with a template", presetProgramming: "Coding", presetGame: "Game idea", presetLearning: "Learning",
     taskLabel: "What do you want the AI to do? <span class=\"required\">*</span>",
     taskPlaceholder: "For example: Suggest a simple puzzle game idea I can build myself",
     taskHint: "Write it in your own words, even if it is brief.",
@@ -40,7 +47,12 @@ const translations = {
     footer: "PromptFix · An open source project to build on",
     formatNames: { clear: "The format best suited to the task", steps: "Clear numbered steps", bullets: "Short bullet points", table: "An organized table", code: "Code with a brief explanation" },
     prompt: { role: "You are a careful assistant. Complete the task using the information below and organize the answer in the requested format.", task: "Task", context: "Context", constraints: "Requirements", audience: "Audience", format: "Answer format", ending: "If essential information is missing, ask one clear question before starting. Do not invent facts; say what you are unsure about." },
-    needTask: "Enter a task first so I can organize it.", generated: "Your prompt is ready to copy.", copied: "Prompt copied.", copyFail: "Select the text and copy it manually.", resetDone: "Fields cleared.", sampleLoaded: "Example loaded.", qualityFull: "Task and key details are included.", qualitySome: "Add context or requirements if they matter to your request.",
+    needTask: "Enter a task first so I can organize it.", generated: "Your prompt is ready to copy.", copied: "Prompt copied.", copyFail: "Select the text and copy it manually.", resetDone: "Fields cleared.", sampleLoaded: "Example loaded.", presetLoaded: "Template loaded. Edit it to fit your idea.", qualityFull: "Task and key details are included.", qualitySome: "Add context or requirements if they matter to your request.",
+    presets: {
+      programming: { task: "Help me build a software feature step by step.", context: "I am using [programming language or tool], and my skill level is [beginner/intermediate/advanced].", constraints: "Explain each step and name the files to change. Do not assume details I have not provided.", audience: "A beginner developer", format: "steps" },
+      game: { task: "Suggest and design a small game idea that I can build as a prototype.", context: "I like [favorite game genre] and use [game engine or programming language].", constraints: "Keep the scope suitable for a solo project and explain the core gameplay loop.", audience: "A beginner game developer", format: "steps" },
+      learning: { task: "Teach me a technical concept through a small hands-on example related to games.", context: "Concept: [enter the concept]. My level: [beginner/intermediate].", constraints: "Break the explanation into steps, then give me a small exercise without its solution.", audience: "A beginner learner", format: "steps" }
+    },
     sampleTask: "Help me learn JavaScript basics through a small game-related project.", sampleContext: "I am a beginner and can spend 30 minutes a day. I use a browser and VS Code.", sampleConstraints: "Start simple and explain terms before using them. Do not give me the entire project all at once.", sampleAudience: "A complete programming beginner", count: "of"
   }
 };
@@ -136,6 +148,19 @@ $("#sample-button").addEventListener("click", () => {
   updateCount();
   buildPrompt(false);
   showToast(t.sampleLoaded);
+});
+document.querySelectorAll("[data-preset]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const preset = translations[language].presets[button.dataset.preset];
+    fields.task.value = preset.task;
+    fields.context.value = preset.context;
+    fields.constraints.value = preset.constraints;
+    fields.audience.value = preset.audience;
+    fields.format.value = preset.format;
+    updateCount();
+    fields.task.focus();
+    showToast(translations[language].presetLoaded);
+  });
 });
 $("#reset-button").addEventListener("click", () => {
   Object.values(fields).forEach((field) => field.tagName === "SELECT" ? field.selectedIndex = 0 : field.value = "");
