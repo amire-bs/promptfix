@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131a">
+  <meta name="description" content="PromptFix ينظم طلبك في برومبت واضح وجاهز للنسخ، مع معالجة محلية داخل المتصفح.">
+  <title>PromptFix — رتّب فكرتك</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="PromptFix">
+        <span class="brand-mark">P<span>+</span></span>
+        <span>PromptFix</span>
+      </a>
+      <button class="language-button" id="language-toggle" type="button" aria-label="Switch language">English</button>
+    </header>
+
+    <section class="intro" id="top">
+      <div class="eyebrow"><span class="sparkle">✳</span> <span data-i18n="eyebrow">مساحة صغيرة لأفكار أوضح</span></div>
+      <h1 data-i18n="title">من فكرة سريعة إلى <span class="accent">برومبت مرتب</span></h1>
+      <p class="intro-copy" data-i18n="intro">اكتب طلبك وأضف التفاصيل المهمة. PromptFix يرتبها في صيغة واضحة تقدر تنسخها وتستخدمها.</p>
+    </section>
+
+    <section class="workspace" aria-label="Prompt editor">
+      <div class="form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="step" data-i18n="step">الخطوة ١</p>
+            <h2 data-i18n="detailsTitle">اشرح المطلوب</h2>
+          </div>
+          <button class="text-button" id="sample-button" type="button" data-i18n="sample">جرّب مثالًا</button>
+        </div>
+
+        <label for="task" data-i18n="taskLabel">وش تبغى من الذكاء الاصطناعي؟ <span class="required">*</span></label>
+        <textarea id="task" rows="4" maxlength="3000" data-i18n-placeholder="taskPlaceholder" placeholder="مثلًا: اقترح فكرة لعبة ألغاز بسيطة أقدر أبرمجها بنفسي"></textarea>
+        <div class="field-meta"><span data-i18n="taskHint">اكتبها بطريقتك، حتى لو كانت مختصرة.</span><span id="task-count">0 / 3000</span></div>
+
+        <div class="field-grid">
+          <div class="field-block">
+            <label for="context" data-i18n="contextLabel">معلومات تساعد (اختياري)</label>
+            <textarea id="context" rows="3" maxlength="1500" data-i18n-placeholder="contextPlaceholder" placeholder="المستوى، الأدوات المتاحة، أو أي خلفية مهمة"></textarea>
+          </div>
+          <div class="field-block">
+            <label for="constraints" data-i18n="constraintsLabel">شروط أو أشياء أتجنبها (اختياري)</label>
+            <textarea id="constraints" rows="3" maxlength="1500" data-i18n-placeholder="constraintsPlaceholder" placeholder="مثلًا: بدون مكتبات خارجية، وبشرح بسيط"></textarea>
+          </div>
+        </div>
+
+        <div class="field-grid bottom-grid">
+          <div class="field-block">
+            <label for="audience" data-i18n="audienceLabel">لمن النتيجة؟ (اختياري)</label>
+            <input id="audience" type="text" maxlength="180" data-i18n-placeholder="audiencePlaceholder" placeholder="مثلًا: مبتدئ في البرمجة">
+          </div>
+          <div class="field-block">
+            <label for="format" data-i18n="formatLabel">شكل الإجابة</label>
+            <select id="format">
+              <option value="clear" data-i18n="formatClear">الأوضح للمهمة</option>
+              <option value="steps" data-i18n="formatSteps">خطوات مرقمة</option>
+              <option value="bullets" data-i18n="formatBullets">نقاط مختصرة</option>
+              <option value="table" data-i18n="formatTable">جدول</option>
+              <option value="code" data-i18n="formatCode">كود مع شرح</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-button" id="build-button" type="button"><span data-i18n="build">رتّب البرومبت</span><span aria-hidden="true">↗</span></button>
+          <button class="reset-button" id="reset-button" type="button" data-i18n="reset">مسح</button>
+        </div>
+      </div>
+
+      <aside class="result-panel">
+        <div class="result-topline">
+          <div>
+            <p class="step" data-i18n="step2">الخطوة ٢</p>
+            <h2 data-i18n="resultTitle">برومبتك المرتب</h2>
+          </div>
+          <span class="local-badge"><span></span><span data-i18n="localBadge">محلي</span></span>
+        </div>
+        <div class="result-box" id="result-box">
+          <p class="empty-result" id="result-placeholder" data-i18n="placeholder">اكتب فكرتك واضغط «رتّب البرومبت» عشان تظهر النتيجة هنا.</p>
+          <pre id="result" class="result-text" hidden></pre>
+        </div>
+        <div class="result-footer">
+          <span id="quality-note" data-i18n="qualityNote">أضف سياقًا وشروطًا لتحصل على نتيجة أدق.</span>
+          <button class="copy-button" id="copy-button" type="button" disabled><span aria-hidden="true">▢</span> <span data-i18n="copy">نسخ</span></button>
+        </div>
+        <div class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span><p data-i18n="privacy">نصك يبقى في هذا المتصفح. الأداة ترتب المعلومات بقالب ولا تتصل بخدمة ذكاء اصطناعي.</p></div>
+      </aside>
+    </section>
+
+    <footer><span data-i18n="footer">PromptFix · مشروع مفتوح المصدر قابل للتطوير</span><span class="footer-dot">●</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
