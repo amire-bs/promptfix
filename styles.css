@@ -53,6 +53,11 @@ textarea::placeholder, input::placeholder { color: #6e7180; }
 textarea:focus, input:focus, select:focus { border-color: #9ed353; box-shadow: 0 0 0 3px #c5ff7612; }
 .field-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #7e8190; font-size: 10px; margin-top: 5px; }
 #task-count { direction: ltr; font-family: var(--font); }
+.quick-presets { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 12px 0 3px; }
+.quick-presets p { margin: 0; color: #898c9c; font-size: 10px; }
+.preset-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset-buttons button { border: 1px solid #3a3c47; border-radius: 999px; padding: 4px 10px; color: #d7d9e3; background: #ffffff06; font-size: 10px; transition: .2s; }
+.preset-buttons button:hover, .preset-buttons button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
 .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
 .field-block { min-width: 0; }
 .field-block textarea { min-height: 83px; }
