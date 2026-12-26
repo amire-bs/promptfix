@@ -7,6 +7,7 @@
 - واجهة بالعربية والإنجليزية مع دعم اتجاه الكتابة من اليمين إلى اليسار.
 - أضف المهمة والسياق والشروط والجمهور وشكل الإجابة.
 - كوّن برومبتًا منظمًا وانسخه.
+- ابدأ بقوالب سريعة للبرمجة أو فكرة لعبة أو التعلّم، ثم عدّلها حسب حاجتك.
 - جرّب مثالًا جاهزًا أو امسح الحقول.
 - يعمل في المتصفح دون تثبيت أو حساب أو خادم.
 
@@ -39,6 +40,7 @@ PromptFix is a small bilingual browser tool that organizes a rough request into 
 - Arabic and English interface with right-to-left and left-to-right layouts.
 - Add the task, helpful context, requirements, audience, and preferred answer format.
 - Build a structured prompt and copy it to the clipboard.
+- Start from quick templates for coding, a game idea, or learning, then edit them to fit your needs.
 - Try a sample request or clear the form.
 - Runs in the browser with no build step, dependencies, account, or backend.
 
